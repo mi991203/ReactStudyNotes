@@ -74,21 +74,27 @@ function MyUl() {
     )
 }
 
-function Son (props) {
-    return <div>
-        This is a componet from parent. {props.children}
-    </div>
+function A ({handleClick}) {
+    const name = "Roman"
+    return <button onClick={() => handleClick(name)}>点击按钮</button>
 }
 
+function B(props) {
+    return <div>Your name is {props.name}</div>
+}
 
 function App() {
-    const content = "Hello World!"
-
+    const [name, setName] = useState('')
+    const handleClick = (name) => {
+        console.log(name)
+        setName(name)
+    }
     return (
         <div>
-            <Son>
-                <button>Click</button>
-            </Son>
+            Demo:
+            <br/>
+            <A handleClick={handleClick} />
+            <B name={name} />
         </div>
     );
 }
